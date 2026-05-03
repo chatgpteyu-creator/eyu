@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Made With Love | Eyu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <audio id="bgmusic" loop>
+    <source src="eyu.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  <audio id="voiceNote" preload="metadata">
+    <source src="eyuvoice.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="page-shell">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+    <div class="starfield"></div>
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="spotlight"></div>
+    <div class="mesh-glow"></div>
+    <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+    <main class="love-stage">
+      <button class="sound-toggle hidden" id="soundToggle" type="button" aria-label="Toggle music">Sound: On</button>
+
+      <section class="glass-card hero-card reveal" id="introCard">
+        <div class="portrait-scene">
+          <div class="portrait-halo"></div>
+          <div class="portrait-frame">
+            <img class="portrait" src="eyu.jpg" alt="Eyu portrait">
+          </div>
+          <div class="orbit-badge orbit-left"><span>❤</span></div>
+          <div class="orbit-badge orbit-right"><span>✦</span></div>
+          <div class="orbit-badge orbit-bottom"><span>∞</span></div>
+          <div class="orbit-badge orbit-top"><span>★</span></div>
+        </div>
+
+        <div class="copy-block">
+          <p class="eyebrow">Made with love by Eyu</p>
+          <h1>A tiny universe built to make one smile feel cinematic.</h1>
+          <p class="lede">
+            This version is smoother, brighter, and a little more magical. Tap the glowing heart and let the whole vibe unfold.
+          </p>
+
+          <div class="button-row">
+            <button class="core-button" id="loveTrigger" type="button">
+              <span class="button-icon">❤</span>
+              <span>Start the magic</span>
+            </button>
+            <p class="mini-note">Music begins after your tap.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card hidden narrow-card" id="nameCard">
+        <p class="eyebrow">First step</p>
+        <h2>Tell me your name</h2>
+        <p class="section-copy">I want the next message to feel personal.</p>
+
+        <label class="input-shell" for="username">
+          <span class="input-icon">✦</span>
+          <input type="text" id="username" placeholder="Type your name here" maxlength="30" autocomplete="name">
+        </label>
+
+        <button class="primary-button" id="continueButton" type="button">Continue</button>
+      </section>
+
+      <section class="glass-card hidden narrow-card center-card" id="greetingCard">
+        <p class="eyebrow">Welcome in</p>
+        <h2 id="greetingHeading">Hi there</h2>
+        <p class="section-copy" id="greetingText">A sweet message is getting ready for you.</p>
+
+        <div class="icon-strip" aria-hidden="true">
+          <span class="icon-chip">❤</span>
+          <span class="icon-chip">✦</span>
+          <span class="icon-chip">★</span>
+        </div>
+      </section>
+
+      <section class="glass-card hidden narrow-card center-card" id="heartCard">
+        <p class="eyebrow">Unlock the note</p>
+        <h2>Tap the four love gems</h2>
+        <p class="section-copy" id="heartStatus">Each one brings the final message closer.</p>
+
+        <div class="heart-grid" id="heartContainer">
+          <button class="heart-gem" type="button" aria-label="Love gem one">❤</button>
+          <button class="heart-gem" type="button" aria-label="Love gem two">❤</button>
+          <button class="heart-gem" type="button" aria-label="Love gem three">❤</button>
+          <button class="heart-gem" type="button" aria-label="Love gem four">❤</button>
+        </div>
+      </section>
+
+      <section class="glass-card hidden story-card center-card" id="storyCard">
+        <div class="story-aura"></div>
+        <div class="story-badges" aria-hidden="true">
+          <span class="story-chip">❤</span>
+          <span class="story-chip">✦</span>
+          <span class="story-chip">∞</span>
+        </div>
+        <p class="eyebrow">Final message</p>
+        <h2 id="storyTitle">The softest truth</h2>
+        <p class="story-line" id="storyLine">Good things are worth a tiny dramatic pause.</p>
+        <div class="story-meta">
+          <p class="story-hint" id="storyHint">Take your time and tap next when you are ready.</p>
+          <span class="story-counter" id="storyCounter">01 / 04</span>
+        </div>
+        <div class="story-progress-track" aria-hidden="true">
+          <span class="story-progress-fill" id="storyProgress"></span>
+        </div>
+        <button class="primary-button story-next pulse-button" id="storyNextButton" type="button">Next message</button>
+
+        <section class="voice-panel hidden" id="voicePanel">
+          <div class="voice-copy">
+            <p class="voice-title">One more thing... hear my voice</p>
+            <p class="voice-text">I recorded something just for this moment. Press play when you want the message to feel even more personal.</p>
+          </div>
+          <div class="voice-actions">
+            <button class="voice-button" id="voiceButton" type="button">
+              <span class="voice-button-icon" id="voiceButtonIcon">&gt;</span>
+              <span id="voiceButtonLabel">Play voice note</span>
+            </button>
+            <div class="voice-bars" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </section>
+
+        <form class="comment-panel hidden" id="commentForm">
+          <p class="comment-title">Leave your feeling for Eyu</p>
+          <p class="comment-copy">When you send this, it will be saved for Eyu to read later.</p>
+          <label class="comment-label" for="commentMessage">Your message</label>
+          <textarea class="comment-box" id="commentMessage" rows="5" maxlength="400" placeholder="Say how this message made you feel..."></textarea>
+          <div class="comment-actions">
+            <button class="primary-button comment-submit" id="commentSubmitButton" type="submit">Send to Eyu</button>
+            <p class="comment-status" id="commentStatus">Your note will show only after the final message.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
